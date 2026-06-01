@@ -1,0 +1,467 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ice-Cream Chips</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#f8f2ea;
+      color:#4d3b2f;
+      overflow-x:hidden;
+    }
+
+    :root{
+      --cream:#f8f2ea;
+      --beige:#e9dccd;
+      --coffee:#8b6b56;
+      --brown:#5c4435;
+      --white:#ffffff;
+    }
+
+    /* NAVBAR */
+
+    header{
+      position:fixed;
+      width:100%;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(10px);
+      background:rgba(248,242,234,0.8);
+      box-shadow:0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 8%;
+    }
+
+    .logo{
+      font-size:1.8rem;
+      font-weight:700;
+      color:var(--brown);
+      letter-spacing:1px;
+    }
+
+    .logo span{
+      color:var(--coffee);
+    }
+
+    nav ul{
+      display:flex;
+      gap:30px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:var(--brown);
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:var(--coffee);
+    }
+
+    /* HERO */
+
+    .hero{
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:0 10%;
+      background:
+      linear-gradient(rgba(248,242,234,0.5), rgba(248,242,234,0.6)),
+      url('https://images.unsplash.com/photo-1563805042-7684c019e1cb?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+    }
+
+    .hero-content{
+      animation:fadeUp 1.2s ease;
+    }
+
+    .hero h1{
+      font-size:4rem;
+      color:var(--brown);
+      margin-bottom:20px;
+    }
+
+    .hero p{
+      font-size:1.2rem;
+      max-width:700px;
+      margin:auto;
+      line-height:1.8;
+    }
+
+    .hero button{
+      margin-top:35px;
+      padding:15px 35px;
+      border:none;
+      border-radius:40px;
+      background:var(--coffee);
+      color:white;
+      font-size:1rem;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .hero button:hover{
+      transform:scale(1.05);
+      background:var(--brown);
+    }
+
+    /* SECTIONS */
+
+    section{
+      padding:100px 10%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:2.5rem;
+      color:var(--brown);
+      margin-bottom:10px;
+    }
+
+    .section-title p{
+      color:#7b685a;
+    }
+
+    /* CARDS */
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:white;
+      border-radius:25px;
+      overflow:hidden;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+      transition:0.4s;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+    }
+
+    .card img{
+      width:100%;
+      height:250px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:25px;
+    }
+
+    .card-content h3{
+      margin-bottom:10px;
+      color:var(--brown);
+    }
+
+    /* CONTACT */
+
+    .contact-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:50px;
+      align-items:center;
+    }
+
+    form{
+      background:white;
+      padding:40px;
+      border-radius:25px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    form input,
+    form textarea{
+      width:100%;
+      margin-bottom:20px;
+      padding:15px;
+      border:none;
+      background:#f4ede5;
+      border-radius:15px;
+      font-family:'Poppins';
+    }
+
+    form button{
+      width:100%;
+      padding:15px;
+      border:none;
+      background:var(--coffee);
+      color:white;
+      border-radius:15px;
+      cursor:pointer;
+      transition:0.3s;
+      font-size:1rem;
+    }
+
+    form button:hover{
+      background:var(--brown);
+    }
+
+    .info{
+      line-height:2;
+      font-size:1.1rem;
+    }
+
+    /* MAP */
+
+    iframe{
+      width:100%;
+      height:350px;
+      border:none;
+      border-radius:25px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:var(--brown);
+      color:white;
+      text-align:center;
+      padding:30px;
+      margin-top:50px;
+    }
+
+    /* ANIMATION */
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:768px){
+
+      .hero h1{
+        font-size:2.8rem;
+      }
+
+      nav ul{
+        gap:15px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+
+  <header>
+    <nav>
+      <div class="logo">Ice-Cream <span>Chips</span></div>
+
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#sabores">Sabores</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#ubicacion">Ubicación</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <h1>Ice-Cream Chips</h1>
+
+      <p>
+        Distribuidora de helados premium con una experiencia elegante,
+        moderna y deliciosa. Inspirados en cafeterías sofisticadas
+        y espacios instagrammeables con tonos crema y estilo acogedor.
+      </p>
+
+      <button onclick="mostrarMensaje()">
+        Descubrir más
+      </button>
+    </div>
+  </section>
+
+  <!-- SABORES -->
+
+  <section id="sabores">
+
+    <div class="section-title">
+      <h2>Nuestros Favoritos</h2>
+      <p>Helados artesanales con estilo único</p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="card-content">
+          <h3>Vainilla Cream</h3>
+          <p>
+            Suave, elegante y perfecto para una experiencia premium.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="card-content">
+          <h3>Chocolate Café</h3>
+          <p>
+            Mezcla intensa con inspiración de cafetería gourmet.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="card-content">
+          <h3>Strawberry Deluxe</h3>
+          <p>
+            Fresco, delicado y perfecto para fotos increíbles.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACTO -->
+
+  <section id="contacto">
+
+    <div class="section-title">
+      <h2>Contáctanos</h2>
+      <p>Estamos listos para atenderte</p>
+    </div>
+
+    <div class="contact-container">
+
+      <form>
+
+        <input type="text" placeholder="Tu nombre" required>
+
+        <input type="email" placeholder="Tu correo" required>
+
+        <textarea rows="5" placeholder="Escribe tu mensaje"></textarea>
+
+        <button type="submit">
+          Enviar mensaje
+        </button>
+
+      </form>
+
+      <div class="info">
+        <h3>Ice-Cream Chips</h3>
+
+        <p>📍 Guayaquil, Ecuador</p>
+        <p>📞 +593 999 999 999</p>
+        <p>📧 icecreamchips@email.com</p>
+        <p>🕒 Lunes a Domingo - 10AM a 10PM</p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- UBICACION -->
+
+  <section id="ubicacion">
+
+    <div class="section-title">
+      <h2>Ubicación</h2>
+      <p>Visita nuestra sucursal principal</p>
+    </div>
+
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127194.51876339184!2d-79.954489!3d-2.170998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x902d6d59cbac3a2d%3A0x5a8f4f95c0d37db!2sGuayaquil!5e0!3m2!1ses!2sec!4v1710000000000!5m2!1ses!2sec"
+      allowfullscreen=""
+      loading="lazy">
+    </iframe>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 Ice-Cream Chips • Todos los derechos reservados
+  </footer>
+
+  <!-- JS -->
+
+  <script>
+
+    function mostrarMensaje(){
+      alert("Bienvenido a Ice-Cream Chips 🍦");
+    }
+
+    // Animación al hacer scroll
+
+    const cards = document.querySelectorAll('.card');
+
+    window.addEventListener('scroll', () => {
+
+      cards.forEach(card => {
+
+        const top = card.getBoundingClientRect().top;
+
+        if(top < window.innerHeight - 50){
+          card.style.opacity = "1";
+          card.style.transform = "translateY(0)";
+        }
+
+      });
+
+    });
+
+    cards.forEach(card => {
+      card.style.opacity = "0";
+      card.style.transform = "translateY(40px)";
+      card.style.transition = "0.8s";
+    });
+
+  </script>
+
+</body>
+</html>
+```
